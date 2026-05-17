@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo">Hello</div>
+    <button class="open-btn">
+      <img src="burger-menu-right-svgrepo-com.svg" alt="" height="27" width="27">
+    </button>
+    <nav>
+      <!-- dark bg  -->
+      <div class="overlay"></div>
+      <div class="nav_menu">
+        <button class="close-btn">
+          <img src="close-svgrepo-com.svg" alt="" height="30" width="30">
+        </button>
+        <ul class="links">
+          <li class="items"><a href="" class="link">Home</a></li>
+          <li class="items"><a href="" class="link">About</a></li>
+          <li class="items"><a href="" class="link">Services</a></li>
+          <li class="items"><a href="" class="link">Contact</a></li>
+        </ul>
+      </div>
+
+    </nav>
+  </header>
+  <script>
+    const openBtn = document.querySelector('.open-btn');
+    const closeBtn = document.querySelector('.close-btn');
+    const navMenu = document.querySelector('.nav_menu');
+    const overlay = document.querySelector('.overlay');
+
+    openBtn.addEventListener('click', function () {
+      navMenu.classList.add('active');
+      overlay.classList.add('active');
+    })
+
+    closeBtn.addEventListener('click', function () {
+      navMenu.classList.remove('active');
+      overlay.classList.remove('active');
+    })
+
+    overlay.addEventListener('click', function () {
+      navMenu.classList.remove('active');
+      overlay.classList.remove('active');
+
+    })
+  </script>
+</body>
+
+</html>

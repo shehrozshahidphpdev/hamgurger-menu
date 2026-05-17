@@ -1,0 +1,104 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: sans-serif;
+  font-size: 62.5%;
+}
+
+li {
+  list-style-type: none;
+}
+
+header {
+  background: #000;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header button{
+  border: none;
+  background: none;
+  margin-left: auto;
+  display: none;
+  cursor: pointer;
+}
+
+header button img {
+  color: white;
+}
+
+.logo {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.open-btn, .close-btn {
+  display: none;
+  border: none;
+}
+
+ul {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.overlay {
+  display: none;
+  background: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+}
+
+.overlay.active {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .nav_menu {
+    background-color: blue;
+    position: fixed;
+    top: 0;              /* ← from top */
+    right: 0;            /* ← stick to right side */
+    width: 75%;          /* ← only 75% of screen width */
+    max-width: 300px;    /* ← never wider than 300px */
+    height: 100vh;       /* ← full height only */
+    padding: 2rem;
+    translate: 100vw 0;
+    transition: translate 0.3s ease-in-out;
+    z-index: 1000;
+  }
+
+  .open-btn, .close-btn {
+    display: block;
+  }
+
+  .nav_menu.active {
+    translate: 0 0;
+  }
+
+  .close-btn{
+    margin-inline-start: auto;
+    margin-block-end: 2rem;  
+  }
+
+  .nav_menu ul {
+    flex-direction: column;
+    gap: 3rem;
+  }
+}
+
+li a {
+  text-decoration: none;
+  font-size: 1.6rem;
+  color: white;
+}
+
